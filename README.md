@@ -5,4 +5,4 @@
 ## Farrell Army S. 113034066
 ## Sean Elbert H. 113006403
 
-## We plan to have a project that tests whether Taiwanese stocks react to monthly revenue surprises, and whether foreign investors and other institutions trade on that news before it becomes public. It uses free MOPS revenue filings, TWSE daily institutional trading data, and Yahoo Finance prices, and ends with a backtested trading strategy that turns the findings into an investment conclusion.
+## We plan to use NYC Taxi & Limousine Commission trip records to measure who bears the cost of New York’s congestion toll, introduced on January 5, 2025. Using a difference-in-differences design, we will compare Uber and Lyft trips into the toll zone with similar trips elsewhere to estimate the toll’s effect on fares, driver pay, tips, and wait times.
