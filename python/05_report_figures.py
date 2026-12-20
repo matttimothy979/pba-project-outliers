@@ -15,7 +15,7 @@ R = json.load(open(OUT + "results.json")); H = json.load(open(OUT + "hetero.json
 
 # ---------- Fig 1: research framework (two rows, text fits) ----------
 steps = [("1. Data", "6.15M rides\n+ daily rain"), ("2. Cleaning", "holidays,\ntyphoon days"),
-         ("3. First look", "daily ride\nchart"), ("4. Hypotheses", "written\nbefore results"),
+         ("3. First look", "daily ride\nchart"), ("4. Hypotheses", "from theory and\nearlier studies"),
          ("5. Baseline", "rainy vs dry,\nbootstrap CI"), ("6. Subgroups", "trips, stations,\nhours"),
          ("7. Checks", "robustness,\nactions")]
 fig, ax = plt.subplots(figsize=(7.2, 3.3)); ax.axis("off"); ax.set_xlim(0, 4); ax.set_ylim(0, 2)

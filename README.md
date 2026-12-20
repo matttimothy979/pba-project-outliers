@@ -10,7 +10,7 @@
 
 **Research question:** How does rain change ridership across different YouBike trips and stations in Taipei, and what do the differences tell us?
 
-We treat rain as a natural experiment. Nobody controls whether it rains, so comparing rainy and dry days that are otherwise alike (same weekday, same week, same holiday status) measures what rain does to ridership. We then test, against hypotheses written down in advance, which kinds of trips and stations keep their riders.
+We treat rain as a natural experiment. Nobody controls whether it rains, so comparing rainy and dry days that are otherwise alike (same weekday, same week, same holiday status) measures what rain does to ridership. We then test, against hypotheses drawn from theory and earlier studies, which kinds of trips and stations keep their riders.
 
 ### Key findings (6.15 million transfer rides, March–December 2023)
 
