@@ -26,8 +26,12 @@ YouBike station list (snapshot of 24 July 2024) from https://github.com/tses8921
 - `sna`: station name (prefixed `YouBike2.0_`)
 - `latitude`, `longitude`: station location
 
+## youbike_docks_2024-07-24.csv
+Dock snapshot for the same day, same source. `sno`: station number; `total`: number of docks (we use the maximum per station). Used for the drain ratio.
+
 ## Definitions
 - **Rainy day:** daily rainfall of 1 mm or more. Light rain: 1–10 mm. Heavy rain: 10 mm or more.
 - **Excluded days:** typhoon days 2023-08-03 (Khanun), 2023-09-03 (Haikui), 2023-10-04 (Koinu).
 - **Short / medium / long ride:** under 10 / 10–30 / over 30 minutes.
+- **Drain ratio:** (rentals − returns) per dock per day, as in our earlier Leadership report.
 - **Round trip:** bike returned to the station where it was rented.
