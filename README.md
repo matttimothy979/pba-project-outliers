@@ -36,7 +36,6 @@ python/                Scripts that draw the report figures (01 prepare data, 02
 data/                  Small derived data (daily rain, daily rides, station-level effects) + codebook
 figures/               All report figures
 report/                Final report (PDF and Word)
-archive/               Earlier NYC congestion pricing work (Milestones 2-4)
 ```
 
 ### Data sources
