@@ -100,24 +100,30 @@ for i in range(2):
 cb = fig.colorbar(im, ax=ax, fraction=.025, pad=.02); cb.set_label("% change")
 fig.tight_layout(); fig.savefig(FIG + "fig7_hours.png"); plt.close()
 
-# ---------- Fig 7: map of rain effects by station ----------
+# ---------- Fig 7: map of rain effects by station (same style as the Leadership report map) ----------
+from matplotlib.patches import Polygon as Poly
 s = pd.read_csv("data/youbike_stations_2024-07-24.csv"); s["key"] = s.sna.str.replace("YouBike2.0_", "", regex=False)
-allst = s[s.sno.astype(str).str.startswith("5001")]
 st["key"] = st.station.str.replace(r"_\d+$", "", regex=True)
 m = st.merge(s[["key", "latitude", "longitude"]].drop_duplicates("key"), on="key", how="inner")
-fig, ax = plt.subplots(figsize=(7.2, 7.4))
-ax.scatter(allst.longitude, allst.latitude, s=4, color="#dddddd", zorder=1, label="Other YouBike stations")
-sc = ax.scatter(m.longitude, m.latitude, c=m.pct.clip(-40, -5), cmap="RdYlBu", vmin=-40, vmax=-5, s=8 + np.sqrt(m.trips) / 6,
-                edgecolor="white", linewidth=.3, zorder=2)
-cb = fig.colorbar(sc, ax=ax, orientation="horizontal", fraction=.04, pad=.02, shrink=.7); cb.set_label("Change in rides on rainy days (%)")
-ann = [("臺大椰林小舖", "NTU campus: −8% to −15%", (121.455, 24.995)), ("大稻埕碼頭", "Dadaocheng Wharf: −49%", (121.455, 25.085)),
-       ("捷運動物園站", "Zoo / Muzha: −35%", (121.615, 25.015)), ("饒河疏散門(基四號疏散門)", "Raohe riverside: −41%", (121.585, 25.105))]
-for key, txt, (tx, tyy) in ann:
-    r = m[m.key == key]
-    if len(r): ax.annotate(txt, xy=(r.longitude.iloc[0], r.latitude.iloc[0]), xytext=(tx, tyy), fontsize=9.5,
-                           arrowprops=dict(arrowstyle="-", color="#333333", lw=.8), bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#999999", lw=.5))
-ax.set_aspect(1 / np.cos(np.radians(25.05))); ax.set_xticks([]); ax.set_yticks([])
-for sp in ax.spines.values(): sp.set_visible(False)
-ax.set_title("Rain effect at 675 stations (blue = keeps riders, red = loses riders; size = rides)", loc="left", fontsize=10.5)
-fig.tight_layout(); fig.savefig(FIG + "fig5_rain_effect_map.png"); plt.close()
+cats = [("Large drop", "more than 30%", m.pct < -30, "#d23f3f", 70),
+        ("Above-average drop", "22% to 30%", (m.pct >= -30) & (m.pct < -22), "#e8a33d", 34),
+        ("Near average", "15% to 22%", (m.pct >= -22) & (m.pct < -15), "#b5b5b5", 22),
+        ("Small drop", "less than 15%", m.pct >= -15, "#2f6fd1", 34)]
+geo = json.load(open("data/taipei_districts.geo.json"))
+fig = plt.figure(figsize=(7.4, 5.2), facecolor="#e6e6e6"); ax = fig.add_axes([0.0, 0.0, 0.62, 1.0]); ax.set_facecolor("#e6e6e6")
+for ft in geo["features"]:
+    gm = ft["geometry"]; polys = gm["coordinates"] if gm["type"] == "MultiPolygon" else [gm["coordinates"]]
+    for poly in polys:
+        ax.add_patch(Poly(np.array(poly[0]), closed=True, fc="#fafafa", ec="#a8a8a8", lw=1.1, zorder=1))
+for name, rng, mask, col, size in sorted(cats, key=lambda c: c[4]):
+    d = m[mask]; ax.scatter(d.longitude, d.latitude, s=size, color=col, edgecolor="white", linewidth=.6, zorder=2 + size / 100)
+ax.set_xlim(121.45, 121.67); ax.set_ylim(24.955, 25.215); ax.set_aspect(1 / np.cos(np.radians(25.08))); ax.axis("off")
+lg = fig.add_axes([0.62, 0.0, 0.38, 1.0]); lg.axis("off"); lg.set_xlim(0, 1); lg.set_ylim(0, 1)
+lg.text(0.02, 0.90, "Change in rides on\nrainy days", fontsize=13, va="top", color="#222222")
+for i, (name, rng, mask, col, size) in enumerate(cats):
+    y = 0.68 - i * 0.15
+    lg.scatter([0.10], [y], s=150, color=col, edgecolor="white", linewidth=.8)
+    lg.text(0.22, y + .02, f"{name}: {int(mask.sum())}", fontsize=11.5, va="center", color="#222222")
+    lg.text(0.22, y - .045, f"({rng})", fontsize=11.5, va="center", color="#222222")
+fig.savefig(FIG + "fig5_rain_effect_map.png", facecolor=fig.get_facecolor()); plt.close()
 print("figures done; mapped", len(m))
