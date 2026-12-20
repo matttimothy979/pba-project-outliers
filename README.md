@@ -6,7 +6,7 @@
 - Sean Elbert (113006403)
 - Farrel Army S. (113034066)
 
-## Who Keeps Riding in the Rain? Rain and YouBike Transfer Demand in Taipei
+## Rain and the Last Mile: How Rainfall Affects YouBike Transfer Ridership Across Trip Types and Stations in Taipei
 
 **Research question:** How does rain change ridership across different YouBike trips and stations in Taipei, and what do the differences tell us?
 
