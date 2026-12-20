@@ -1,4 +1,4 @@
-"""Step 2: estimates and figures 2, 4, 5 and 6. Run from the repo root: python python/02_figures.py
+"""Step 2: main estimates (baseline, intensity, robustness, stations, hours). Run from the repo root: python python/02_estimates.py
 Rain and YouBike transfer demand, Taipei, Mar-Dec 2023.
 Inputs (data/): trips_daily.csv, trips_hourly.csv, trips_station_day.csv, rain.csv (date, precip_mm)
 Outputs (out/): results.json, station_effects.csv, fig1..fig4 PNGs"""
