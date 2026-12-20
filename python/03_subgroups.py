@@ -1,5 +1,5 @@
 """Step 3: subgroup estimates (trip types, station weekend share), figure 3 and figure 1.
-Run after 02_figures.py, from the repo root: python python/03_subgroups.py"""
+Run after 02_estimates.py, from the repo root: python python/03_subgroups.py"""
 import json, numpy as np, pandas as pd, statsmodels.formula.api as smf
 pct=lambda b:100*(np.exp(b)-1)
 rain=pd.read_csv("data/derived/rain.csv",parse_dates=["date"])
@@ -58,7 +58,7 @@ a2.set_xticks(range(4)); a2.set_xticklabels([f"Q{i+1}\n{s*100:.0f}% wknd" for i,
 for i,x in enumerate(vq): a2.text(i,x-.6,f"{x:.0f}%",ha="center",va="top",fontsize=7.5,color="white")
 a2.set_ylim(-25,0); a2.set_title("(b) Stations by weekend share of rides",loc="left",fontsize=9)
 a2.set_xlabel("More commuter  →  more leisure",fontsize=7.5)
-fig.tight_layout(); fig.savefig("figures/fig3_trip_and_station_types.png",dpi=200)
+fig.tight_layout(); fig.savefig("data/derived/draft_fig3_trip_and_station_types.png",dpi=200)
 
 steps=["Data\n6.15M transfer rides\n+ CWA daily rain","Cleaning\ncalendar, holidays,\ntyphoon days","Model-free\nevidence\n(daily chart)","Main model\nrain effect +\nbootstrap CI","Heterogeneity\nstations and\nhours","Robustness\n6 checks","Business\nrecommendations"]
 fig,ax=plt.subplots(figsize=(6.8,1.5)); ax.axis("off"); n=len(steps); w=0.125
@@ -67,4 +67,4 @@ for i,s in enumerate(steps):
     ax.add_patch(FancyBboxPatch((x,0.12),w,0.76,boxstyle="round,pad=0.01",fc="#1f3b57" if i in (3,4) else "#e8eef5",ec="#1f3b57",lw=1))
     ax.text(x+w/2,0.5,s,ha="center",va="center",fontsize=6.3,color="white" if i in (3,4) else "#1f3b57")
     if i<n-1: ax.annotate("",xy=(x+w+0.016,0.5),xytext=(x+w,0.5),arrowprops=dict(arrowstyle="->",color="#1f3b57"))
-ax.set_xlim(0,1); ax.set_ylim(0,1); fig.savefig("figures/fig1_framework.png",dpi=220,bbox_inches="tight")
+ax.set_xlim(0,1); ax.set_ylim(0,1); fig.savefig("data/derived/draft_fig1_framework.png",dpi=220,bbox_inches="tight")

@@ -6,7 +6,7 @@ import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ER
 import os, json, numpy as np, pandas as pd, statsmodels.formula.api as smf
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
-os.makedirs("figures", exist_ok=True); os.makedirs("data/derived", exist_ok=True)
+os.makedirs("data/derived", exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 CJK = fm.FontProperties(family=["Noto Sans CJK JP","Microsoft JhengHei","PingFang TC","sans-serif"], size=7)
 rng = np.random.default_rng(2026); NB = int(os.environ.get("NB", 1000)); R = {}
@@ -94,7 +94,7 @@ ax.text(pd.Timestamp("2023-07-04"), daily.trips.max() * .98, "TPASS launch", col
 ax.set_ylabel("Transfer trips per day"); ax.set_ylim(0, None)
 ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: f"{x/1000:.0f}k"))
 ax.set_title("Daily transfer trips (blue bands = rainy days, 1 mm or more)", fontsize=9, loc="left")
-fig.tight_layout(); fig.savefig("figures/fig2_daily_rides.png", dpi=200); plt.close()
+fig.tight_layout(); fig.savefig("data/derived/draft_fig2_daily_rides.png", dpi=200); plt.close()
 
 # ---------------- station panel ----------------
 sd = pd.read_csv("data/derived/trips_station_day.csv", parse_dates=["date"])
@@ -127,7 +127,7 @@ fig, ax = plt.subplots(figsize=(6.8, 2.5)); bins = np.linspace(-70, 30, 51)
 ax.hist(st.pct[st.hub == 0], bins, color=GREY, label=f"Other stations (median {R['med_other']:.0f}%)")
 ax.hist(st.pct[st.hub == 1], bins, color=NAVY, alpha=.85, label=f"MRT exit stations (median {R['med_hub']:.0f}%)")
 ax.axvline(0, color="k", lw=.8); ax.set_xlabel("Change in trips on rainy days (%)"); ax.set_ylabel("Stations")
-ax.legend(frameon=False); fig.tight_layout(); fig.savefig("figures/fig5_mrt_vs_other.png", dpi=200); plt.close()
+ax.legend(frameon=False); fig.tight_layout(); fig.savefig("data/derived/draft_fig5_mrt_vs_other.png", dpi=200); plt.close()
 
 sel = pd.concat([big.nsmallest(10, "pct"), big.nlargest(10, "pct")]).sort_values("pct")
 fig, ax = plt.subplots(figsize=(6.8, 4.2))
@@ -137,7 +137,7 @@ ax.set_yticks(range(len(sel))); ax.set_yticklabels([s.replace("_1", "") for s in
 ax.axvline(st.pct.median(), color="k", ls=":", lw=.8); ax.text(st.pct.median() - .5, len(sel) - .4, f"median {st.pct.median():.0f}%", fontsize=7, ha="right")
 ax.set_xlabel("Change in trips on rainy days (%)"); ax.set_xlim(-55, 0)
 ax.set_title("10 most and 10 least affected stations (stations with 5,000+ trips)", fontsize=9, loc="left")
-fig.tight_layout(); fig.savefig("figures/fig4_most_least_affected.png", dpi=200); plt.close()
+fig.tight_layout(); fig.savefig("data/derived/draft_fig4_most_least_affected.png", dpi=200); plt.close()
 
 # ---------------- hourly ----------------
 h = pd.read_csv("data/derived/trips_hourly.csv", parse_dates=["date"])
@@ -156,7 +156,7 @@ ax.set_yticks([0, 1]); ax.set_yticklabels(["Workdays", "Weekends/holidays"])
 ax.set_xticks(range(len(hrs))); ax.set_xticklabels(hrs); ax.set_xlabel("Hour of day")
 for i in range(2):
     for j in range(len(hrs)): ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=6.5, color="white" if M[i, j] < -27 else "k")
-fig.colorbar(im, ax=ax, label="% change", fraction=.03); fig.tight_layout(); fig.savefig("figures/fig6_hours.png", dpi=200); plt.close()
+fig.colorbar(im, ax=ax, label="% change", fraction=.03); fig.tight_layout(); fig.savefig("data/derived/draft_fig6_hours.png", dpi=200); plt.close()
 
 json.dump(R, open("data/derived/results.json", "w"), indent=1, ensure_ascii=False, default=float)
 print(json.dumps(R, indent=1, ensure_ascii=False, default=float))

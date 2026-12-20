@@ -32,7 +32,7 @@ Rain removes trips that are optional or have a dry alternative, and barely touch
 
 ```
 R/rain_analysis.R      Full analysis in R: reads raw files, produces every estimate and table
-python/                Scripts that draw the report figures (01 prepare data, 02 figures, 03 subgroups)
+python/                Data preparation, estimates and all report figures (scripts 01-05)
 data/                  Small derived data (daily rain, daily rides, station-level effects) + codebook
 figures/               All report figures
 report/                Final report (PDF and Word)
@@ -44,10 +44,11 @@ milestones/            Milestones 1-4 (earlier NYC congestion pricing work)
 - YouBike 2.0 transfer card records, 2023, Taipei City DOT: https://data.gov.tw/dataset/169174
 - Daily weather, station 臺北 (466920), Central Weather Administration CODiS: https://codis.cwa.gov.tw/StationData
 - YouBike monthly usage in Taipei City, Taipei City DOT: https://data.gov.tw/dataset/135775
+- Station locations for the map: YouBike station list snapshot, 24 July 2024, from https://github.com/tses89214/youbike-historical-data (`data/youbike_stations_2024-07-24.csv`)
 
 ### How to reproduce
 
 1. Download the 10 monthly transfer files (2023-03 to 2023-12) and put them in `data/raw/` with "YouBike" in each file name (raw files are about 700 MB and are not stored in the repo).
 2. Download the 10 monthly CODiS daily files for station 466920 and save them in `data/raw/` as `466920-2023-MM.csv`.
 3. Tables and estimates: open `pba-project-outliers.Rproj` and run `R/rain_analysis.R` (packages: tidyverse, broom).
-4. Figures: from the repo root run `python python/01_prepare_data.py`, then `python python/02_figures.py`, then `python python/03_subgroups.py` (packages: pandas, numpy, statsmodels, matplotlib). Figures are written to `figures/`.
+4. Figures: from the repo root run, in order, `python python/01_prepare_data.py`, `python python/02_estimates.py`, `python python/03_subgroups.py`, `python python/04_drain.py` and `python python/05_report_figures.py` (packages: pandas, numpy, statsmodels, matplotlib). The report figures are written to `figures/`. Figure 8 is reproduced from our earlier Leadership course report.

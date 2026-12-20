@@ -21,6 +21,11 @@ Station-level rain effects for the 682 stations with at least 1,000 rides that w
 - `type`: station type from name keywords (university campus, leisure/riverside/park, MRT exit, neighbourhood/other)
 - `off_q`: quartile of `off_share`
 
+## youbike_stations_2024-07-24.csv
+YouBike station list (snapshot of 24 July 2024) from https://github.com/tses89214/youbike-historical-data, used only for station locations on the map.
+- `sna`: station name (prefixed `YouBike2.0_`)
+- `latitude`, `longitude`: station location
+
 ## Definitions
 - **Rainy day:** daily rainfall of 1 mm or more. Light rain: 1–10 mm. Heavy rain: 10 mm or more.
 - **Excluded days:** typhoon days 2023-08-03 (Khanun), 2023-09-03 (Haikui), 2023-10-04 (Koinu).
